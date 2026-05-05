@@ -29,13 +29,13 @@ jobs:
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
 
-    # Сборка Klibs для iOS (проверка компиляции)
+    # Сборка Klibrary для iOS (проверка компиляции)
     - name: Build iOS Klibs
-      run: ./gradlew :app:iosX64MainKlibs :app:iosArm64MainKlibs :app:iosSimulatorArm64MainKlibs
+      run: ./gradlew :app:iosX64MainKlibrary :app:iosArm64MainKlibrary :app:iosSimulatorArm64MainKlibrary
 
-    # Сборка десктопной версии для macOS
+    # Сборка десктопной версии (JAR) для MacOS
     - name: Build Desktop (MacOS)
-      run: ./gradlew :app:packageDistributionForCurrentOS
+      run: ./gradlew :app:desktopJar
 
   # Задача для сборки Android, Web и Linux
   build-android-web-linux:
@@ -54,7 +54,7 @@ jobs:
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
 
-    # Сборка Android
+    # Сборка Android (Debug APK)
     - name: Build Android
       run: ./gradlew :app:assembleDebug
 
@@ -62,9 +62,9 @@ jobs:
     - name: Build Web (Wasm)
       run: ./gradlew :app:wasmJsBrowserDistribution
 
-    # Сборка Desktop (Linux)
+    # Сборка Desktop (JAR) для Linux
     - name: Build Desktop (Linux)
-      run: ./gradlew :app:packageDistributionForCurrentOS
+      run: ./gradlew :app:desktopJar
 
     # Запуск общих тестов (Unit + Интеграционные)
     - name: Run Common Tests
